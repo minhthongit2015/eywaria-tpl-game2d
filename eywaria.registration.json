@@ -1,0 +1,28 @@
+{
+  "$schema": "../../eywaria/packages/system/cli/registry-cli/schema/eywaria.registration.schema.json",
+  "schemaVersion": 1,
+  "eywarians": [
+    {
+      "eywarianId": "eywaria-tpl-game2d",
+      "displayName": "2D game",
+      "kind": "app",
+      "definitions": ["packages/eywarian/src"],
+      "users": "owner-reach",
+      "origins": ["http://localhost:4240", "http://127.0.0.1:4240"]
+    }
+  ],
+  "apps": [
+    {
+      "id": "eywaria-tpl-game2d-web",
+      "name": "2D game",
+      "kind": "web-app",
+      "path": "packages/app",
+      "eywarian": "eywaria-tpl-game2d",
+      "channels": ["web-cdn"],
+      "build": {
+        "command": "pnpm build",
+        "output": "dist"
+      }
+    }
+  ]
+}
